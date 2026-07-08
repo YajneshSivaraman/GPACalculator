@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE B GPA Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.container{
+width:900px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border-radius:25px;
+padding:35px;
+box-shadow:0 20px 50px rgba(0,0,0,.35);
+color:white;
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+font-size:34px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+padding:15px;
+background:rgba(255,255,255,.15);
+font-size:15px;
+}
+
+td{
+padding:14px;
+text-align:center;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+select{
+padding:8px 15px;
+border:none;
+border-radius:10px;
+font-size:15px;
+font-weight:600;
+background:white;
+}
+
+button{
+margin-top:28px;
+width:100%;
+padding:18px;
+border:none;
+border-radius:15px;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+background:linear-gradient(90deg,#00d2ff,#3a7bd5);
+color:white;
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+.result{
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.card{
+background:rgba(255,255,255,.12);
+padding:20px;
+border-radius:18px;
+text-align:center;
+}
+
+.card h2{
+font-size:32px;
+margin-top:10px;
+color:#00ffea;
+}
+
+.footer{
+margin-top:25px;
+text-align:center;
+opacity:.7;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>ECE B PAYALUGA GPA Calculator</h1>
+
+<table>
+
+<tr>
+<th>Subject</th>
+<th>Credits</th>
+<th>Grade</th>
+</tr>
+
+<tbody id="subjects"></tbody>
+
+</table>
+
+<button onclick="calculate()">Calculate GPA </button>
+
+<div class="result">
+
+<div class="card">
+Total Credits
+<h2 id="credits">0</h2>
+</div>
+
+<div class="card">
+GPA
+<h2 id="gpa">0.00</h2>
+</div>
+
+</div>
+
+<div class="footer">
+Last Warning Okay!? 😤
+</div>
+
+</div>
+
+<script>
+
+const grades={
+"O":10,
+"A+":9,
+"A":8,
+"B+":7,
+"B":6,
+"C":5,
+"U":0
+};
+
+const subjects=[
+
+["Environmental Science",2],
+["Electronic Circuits II",3],
+["Electromagnetic Fields",3],
+["Microprocessors & Microcontrollers",3],
+["Analog Communication",4],
+["Probability & Random Processes",4],
+["Circuit Design & Simulation Lab",2],
+["MPMC Laboratory",2]
+
+];
+
+let html="";
+
+subjects.forEach((s,i)=>{
+
+html+=`
+<tr>
+
+<td>${s[0]}</td>
+
+<td>${s[1]}</td>
+
+<td>
+
+<select id="g${i}">
+<option>O</option>
+<option>A+</option>
+<option>A</option>
+<option>B+</option>
+<option>B</option>
+<option>C</option>
+<option>U</option>
+<option>UA</option>
+</select>
+
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("subjects").innerHTML=html;
+
+function calculate(){
+
+let totalCredits=0;
+let totalPoints=0;
+
+subjects.forEach((s,i)=>{
+
+let grade=document.getElementById("g"+i).value;
+
+if(grade=="UA") return;
+
+totalCredits+=s[1];
+totalPoints+=grades[grade]*s[1];
+
+});
+
+let gpa=(totalPoints/totalCredits).toFixed(2);
+
+document.getElementById("credits").innerHTML=totalCredits;
+document.getElementById("gpa").innerHTML=gpa;
+
+}
+
+</script>
+
+</body>
+</html>
